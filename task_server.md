@@ -1,5 +1,3 @@
-## task-server
-
 This is the part that manages the nodes and exposes a convinient REST API to manage tasks. It also collects basic function runtime stats and tries to predict how much processing time you need.
 
 API looks like that:
