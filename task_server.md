@@ -1,5 +1,9 @@
 This is the part that manages the nodes and exposes a convinient REST API to manage tasks. It also collects basic function runtime stats and tries to predict how much processing time you need.
 
+Example API call:
+
+    GET myserver.com/user/request_answer?id=123
+
 API looks like that:
 
     /user/
