@@ -46,6 +46,13 @@ API looks like that:
             Comment:
                 `time` is in seconds that are needed to finish current task queue with one (average) processing core
     
+    /admin/
+        Commands for debugging, you probably won't need them. Will require authentification soon. 
+
+        GET show_tasks
+            Returns:
+                JSON with list of all tasks
+
     /worker/
         These are methods that only workers should use. Will require authentification soon. 
     
