@@ -1,17 +1,8 @@
 This is the part that manages the nodes and exposes a convinient REST API to manage tasks. It also collects basic function runtime stats and tries to predict how much processing time you need.
 
-Everything below is outdated, for now, look at sources, I'll try to update wiki ASAP.
-
-Example API call:
-
-    POST myserver.com/user/request_answer
-
 API looks like that:
-
-    /user/
-        Public API that will be exposed to users. Will require authentification soon (if you don't want everybody to use your workers).
     
-        submit_task POST JSON
+    /user/submit_tasks POST JSON
             Example input:
                 {
                     "package": "my_package",
@@ -30,16 +21,24 @@ API looks like that:
             Comment:
                 You must specify the `function` argument, others are optional.
         
-        request_answer GET
-            Query args:
-                id - the one you get from "/submit_task"
+    /user/request_answers POST JSON
+            Example input:
+                {
+                    "ids": [
+                        "aee69d41-667c-4c6a-b992-b175ea471443",
+                        "61fa733c-4b37-4b80-a7d4-c59e16c5d8b5",
+                        "b447b9bb-2449-489a-a5d0-b6907f7459eb",
+                        "c1bcdda2-80a5-465d-b767-90595c7f692a",
+                        "0d40522d-552f-4561-ad98-7cdc96b7e22c"
+                    ]
+                }
             Returns:
                 {
                     "sucsess": <bool>,
-                    "answer": <answer that some worker made>
+                    "answers": [<answer>, ...]
                 }
 
-        estimate_time_left GET
+    /user/estimate_time_left GET
             Returns:
                 {
                     "sucsess": <bool>,
@@ -48,25 +47,19 @@ API looks like that:
             Comment:
                 `time` is in seconds that are needed to finish current task queue with one (average) processing core
     
-    /admin/
-        Commands for debugging, you probably won't need them. Will require authentification soon. 
-
-        GET show_tasks
+    /user/show_tasks GET
             Returns:
                 JSON with list of all tasks
-
-    /worker/
-        These are methods that only workers should use. Will require authentification soon. 
     
-        request_task GET
+    /worker/request_task GET
             Returns:
                 {
                     "sucsess": <bool>,
                     "id": <some id>,
-                    "task": <>
+                    "task": <dict describing task>
                 }
     
-        submit_answer POST
+    /worker/submit_answer POST
             Example input:
                 {
                     "id": <id of the computed task>,
